@@ -235,10 +235,10 @@ cd IPL-Data-Analysis-2008-2026
 
 | Dashboard | Preview |
 |-----------|---------|
-| Executive Summary | ![Executive](07_Images/Executive_Dashboard.png) |
-| Team Analysis | ![Teams](07_Images/Team_Analysis.png) |
-| Venue & City | ![Venue](07_Images/Venue_City_Analysis.png) |
-| Player Analysis | ![Players](07_Images/Player_Analysis.png) |
+| Executive Summary | ![Executive](08_Images/Executive_Dashboard.png) |
+| Team Analysis | ![Teams](08_Images/Team_Analysis.png) |
+| Venue & City | ![Venue](08_Images/Venue_City_Analysis.png) |
+| Player Analysis | ![Players](08_Images/Player_Analysis.png) |
 
 ---
 
