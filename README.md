@@ -3,6 +3,9 @@
 <div align="center">
 
 ![IPL Banner](08_Images/Executive_Dashboard.png)
+![IPL Banner](08_Images/Player_Analysis.png)
+![IPL Banner](08_Images/Team_Analysis.png)
+![IPL Banner](08_Images/Venue_City_Analysis.png)
 
 [![SQL](https://img.shields.io/badge/SQL-Server-CC2927?style=for-the-badge&logo=microsoftsqlserver&logoColor=white)](https://www.microsoft.com/sql-server)
 [![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?style=for-the-badge&logo=powerbi&logoColor=black)](https://powerbi.microsoft.com)
