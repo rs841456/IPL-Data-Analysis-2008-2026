@@ -1,0 +1,320 @@
+===============================================================
+       IPL DASHBOARD - DAX MEASURES (Power BI)
+       Data: 2008-2026 | Source: IPL_2008_2026_Merged_Clean.csv
+===============================================================
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAGE 1 - EXECUTIVE DASHBOARD KPI CARDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- 1. Total Matches
+Total Matches = 
+COUNTROWS('IPL_Data')
+
+-- 2. Total Seasons
+Total Seasons = 
+DISTINCTCOUNT('IPL_Data'[season])
+
+-- 3. Total Teams
+Total Teams = 
+DISTINCTCOUNT('IPL_Data'[team1])
+
+-- 4. Total Cities
+Total Cities = 
+DISTINCTCOUNT('IPL_Data'[city])
+
+-- 5. Total Venues
+Total Venues = 
+DISTINCTCOUNT('IPL_Data'[venue])
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAGE 1 - EXECUTIVE DASHBOARD CHARTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- 6. Team Wise Wins (Bar Chart)
+Team Wins = 
+COUNTROWS(
+    FILTER('IPL_Data',
+        'IPL_Data'[winner] <> BLANK()
+    )
+)
+
+-- 7. Season Wise Matches (Line Chart)
+Matches Per Season = 
+COUNTROWS('IPL_Data')
+-- Group by: season column
+
+-- 8. Toss Decision Count (Donut/Pie Chart)
+Toss Bat Count = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[toss_decision] = "bat"
+)
+
+Toss Field Count = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[toss_decision] = "field"
+)
+
+-- 9. Toss Win % (for tooltip)
+Toss Win % = 
+DIVIDE(
+    CALCULATE(
+        COUNTROWS('IPL_Data'),
+        'IPL_Data'[toss_winner] = 'IPL_Data'[winner]
+    ),
+    COUNTROWS('IPL_Data'),
+    0
+) * 100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAGE 2 - TEAM ANALYSIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- 10. Top Winning Teams (Horizontal Bar - sorted DESC)
+Wins Count = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[winner] = SELECTEDVALUE('IPL_Data'[winner])
+)
+
+-- 11. Total Runs by Team (Clustered Bar - team1_runs + team2_runs)
+Total Runs Team1 = 
+SUM('IPL_Data'[team1_runs])
+
+Total Runs Team2 = 
+SUM('IPL_Data'[team2_runs])
+
+Total Runs Combined = 
+[Total Runs Team1] + [Total Runs Team2]
+
+-- 12. Average Runs Per Match
+Avg Runs Per Match = 
+AVERAGEX(
+    'IPL_Data',
+    'IPL_Data'[team1_runs] + 'IPL_Data'[team2_runs]
+)
+
+-- 13. Win Percentage (for team slicer)
+Win Percentage = 
+VAR TotalPlayed = 
+    CALCULATE(
+        COUNTROWS('IPL_Data'),
+        OR(
+            'IPL_Data'[team1] = SELECTEDVALUE('IPL_Data'[team1]),
+            'IPL_Data'[team2] = SELECTEDVALUE('IPL_Data'[team1])
+        )
+    )
+VAR TotalWins = 
+    CALCULATE(
+        COUNTROWS('IPL_Data'),
+        'IPL_Data'[winner] = SELECTEDVALUE('IPL_Data'[team1])
+    )
+RETURN
+    DIVIDE(TotalWins, TotalPlayed, 0) * 100
+
+-- 14. Toss Winner Analysis
+Toss Winner Wins = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[toss_winner] = 'IPL_Data'[winner]
+)
+
+Toss Winner Loss = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[toss_winner] <> 'IPL_Data'[winner],
+    'IPL_Data'[winner] <> BLANK()
+)
+
+-- 15. Matches Played by Each Team (as Team1 + Team2)
+Matches as Team1 = 
+COUNTROWS('IPL_Data')
+
+-- Use: Relationship on team1 for this measure
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAGE 3 - VENUE & CITY ANALYSIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- 16. Venue Wise Matches (Bar Chart)
+Matches at Venue = 
+COUNTROWS('IPL_Data')
+-- Group by: venue column
+
+-- 17. City Wise Matches
+Matches in City = 
+COUNTROWS('IPL_Data')
+-- Group by: city column
+
+-- 18. Highest Scoring Venue (Average Runs)
+Avg Total Runs at Venue = 
+AVERAGEX(
+    'IPL_Data',
+    'IPL_Data'[team1_runs] + 'IPL_Data'[team2_runs]
+)
+
+-- 19. Highest Single Match Score at Venue
+Max Match Runs = 
+MAXX(
+    'IPL_Data',
+    'IPL_Data'[team1_runs] + 'IPL_Data'[team2_runs]
+)
+
+-- 20. Win by Runs (Margin Analysis)
+Avg Win by Runs = 
+CALCULATE(
+    AVERAGE('IPL_Data'[win_by_runs]),
+    'IPL_Data'[win_by_runs] > 0
+)
+
+Avg Win by Wickets = 
+CALCULATE(
+    AVERAGE('IPL_Data'[win_by_wickets]),
+    'IPL_Data'[win_by_wickets] > 0
+)
+
+-- 21. Matches with No Result
+No Result Count = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[result_type] = "no result"
+)
+
+-- 22. Tied Matches
+Tie Count = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[result_type] = "tie"
+)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PAGE 4 - PLAYER ANALYSIS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- 23. Player of Match Awards (Bar Chart)
+Player Awards = 
+COUNTROWS('IPL_Data')
+-- Group by: player_of_match column
+
+-- 24. Most Player of Match Awards (KPI)
+Most Awards Player = 
+CALCULATE(
+    MAX(COUNTROWS('IPL_Data')),
+    ALLEXCEPT('IPL_Data', 'IPL_Data'[player_of_match])
+)
+
+-- 25. Match Referee Count (treemap or bar)
+Referee Match Count = 
+COUNTROWS('IPL_Data')
+-- Group by: match_referee column
+
+-- 26. Umpire Analysis - Total Matches Umpired
+-- Note: Combine umpire1 + umpire2 in Power Query (Unpivot)
+Umpire Matches = 
+COUNTROWS('Umpires_Unpivot')
+-- After creating Umpires unpivot table in Power Query
+
+-- 27. Total Awards Given
+Total Awards = 
+CALCULATE(
+    COUNTROWS('IPL_Data'),
+    'IPL_Data'[player_of_match] <> BLANK()
+)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+UTILITY MEASURES (Slicers & Filters ke liye)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- 28. Selected Season Display
+Selected Season = 
+IF(
+    ISFILTERED('IPL_Data'[season]),
+    SELECTEDVALUE('IPL_Data'[season], "Multiple"),
+    "All Seasons"
+)
+
+-- 29. Filtered Match Count (for dynamic KPI title)
+Filtered Matches = 
+COUNTROWS('IPL_Data')
+
+-- 30. Last Season
+Latest Season = 
+MAX('IPL_Data'[season])
+
+-- 31. YoY Match Growth
+Matches Last Year = 
+CALCULATE(
+    [Total Matches],
+    PREVIOUSYEAR('IPL_Data'[date])
+)
+
+-- 32. Completion Rate
+Match Completion % = 
+DIVIDE(
+    CALCULATE(COUNTROWS('IPL_Data'), 'IPL_Data'[result_type] = "complete"),
+    [Total Matches],
+    0
+) * 100
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+POWER QUERY STEPS (M Code) - Data Preparation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+-- Step 1: Date Column Type Change
+-- Change 'date' column to Date type in Power Query
+
+-- Step 2: Season Cleanup (for proper sorting)
+-- Add Custom Column: Season_Year
+= if Text.Contains([season], "/") 
+  then Text.Start([season], 4) 
+  else [season]
+
+-- Step 3: Create Umpires Table (for Page 4)
+-- Duplicate main table
+-- Keep only: match_number, umpire1, umpire2
+-- Unpivot umpire1 and umpire2 columns
+-- Rename 'Value' column to 'Umpire_Name'
+
+-- Step 4: Team Wins Helper Column (optional)
+-- In main table, add:
+-- IsWin = if [winner] = [team1] then 1 else if [winner] = [team2] then 1 else 0
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COLOR THEME - IPL Brand Colors
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Primary Blue:    #003B6F
+Gold/Orange:     #F7A800
+Dark Navy:       #001F3F
+Light Blue:      #0074B7
+Accent Purple:   #7B2FBE
+White:           #FFFFFF
+Light Gray:      #F4F6F9
+Green Positive:  #00B050
+Red Negative:    #FF0000
+
+-- Team Colors (for conditional formatting):
+Mumbai Indians:           #004BA0 / #F2C10F
+Chennai Super Kings:      #FFFF00 / #0080FF
+Kolkata Knight Riders:    #3A225D / #F3A833
+Royal Challengers:        #EC1C24 / #000000
+Sunrisers Hyderabad:      #F7A721 / #E8171C
+Delhi Capitals:           #00368D / #EF1C25
+Rajasthan Royals:         #2D4DB4 / #FF0066
+Punjab Kings:             #AA0000 / #DCMF10
+Gujarat Titans:           #1C1C58 / #C5A028
+Lucknow Super Giants:     #A72056 / #00BCD4
+
+===============================================================
+END OF DAX MEASURES FILE
+Total Measures: 32 | Pages: 4 | Last Updated: IPL 2026 Data
+===============================================================

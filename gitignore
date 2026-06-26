@@ -1,0 +1,134 @@
+# ============================================================
+#  IPL Data Analysis — .gitignore
+# ============================================================
+
+# ── Large data files (use Git LFS or keep local) ────────────
+*.pbix
+*.xlsx
+*.xls
+
+# ── Raw & Cleaned CSVs (optional: uncomment to exclude) ─────
+# 01_Raw_Data/*.csv
+# 02_Cleaned_Data/*.csv
+
+# ── Python ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-log.txt
+pip-delete-this-directory.txt
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ── Jupyter Notebooks ────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── SQL Server / SSMS ────────────────────────────────────────
+*.bak
+*.mdf
+*.ldf
+*.sql.bak
+*.dtsx
+
+# ── Power BI cache & temp ────────────────────────────────────
+*.pbix.lock
+DataModel
+*.DataModel
+.powerbi/
+
+# ── OS files ─────────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ── IDE & Editor ─────────────────────────────────────────────
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.idea_modules/
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# Vim
+*.swp
+*.swo
+*~
+
+# ── Environment & Secrets ────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+secrets.json
+config.local.json
+connection_strings.txt
+
+# ── Logs & Temp ──────────────────────────────────────────────
+*.log
+*.tmp
+*.temp
+*.cache
+logs/
+tmp/
+temp/
+
+# ── Compressed files ─────────────────────────────────────────
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# ── Node (if any scripts used) ───────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Git ──────────────────────────────────────────────────────
+*.orig
+*.BACKUP.*
+*.LOCAL.*
+*.REMOTE.*
