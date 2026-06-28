@@ -246,7 +246,6 @@ cd IPL-Data-Analysis-2008-2026
 | ![SQL](https://img.shields.io/badge/-MS%20SQL%20Server-CC2927?logo=microsoftsqlserver&logoColor=white) | Database & querying | 2019+ |
 | ![Power BI](https://img.shields.io/badge/-Power%20BI-F2C811?logo=powerbi&logoColor=black) | Data visualization | Latest |
 | ![Excel](https://img.shields.io/badge/-Excel-217346?logo=microsoftexcel&logoColor=white) | Data merging & review | 2021+ |
-| ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white) | Data cleaning | 3.10+ |
 | ![Git](https://img.shields.io/badge/-Git-F05032?logo=git&logoColor=white) | Version control | Latest |
 
 </div>
